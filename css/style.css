@@ -1,0 +1,81 @@
+/*
+=========================================================
+🗺️ Layout CSS: Controls page visibility
+=========================================================
+*/
+.content-section {
+    display: none;
+}
+.content-section.active {
+    display: block;
+}
+
+
+/*
+=========================================================
+🎨✨ Part 1: CSS3 Transitions and Animations
+=========================================================
+*/
+
+/* --- Transitions: Smooth Hover Effects --- */
+
+/* Smooth transition for button hover effects */
+.donate-button {
+    transition: background-color 0.3s ease-in-out, transform 0.15s ease-out;
+}
+
+.donate-button:hover {
+    background-color: #f59e0b; /* Amber 500 */
+    transform: scale(1.03);
+    /* Subtle shadow lift on hover */
+    box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.5), 0 4px 6px -2px rgba(245, 158, 11, 0.2);
+}
+
+/* Card transition for visual feedback */
+.case-card-transition {
+    transition: all 0.3s ease-out;
+    border-left: 5px solid transparent;
+}
+
+.case-card-transition:hover {
+    /* Slight vertical lift */
+    transform: translateY(-5px);
+    /* Enhanced shadow for depth */
+    box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    /* Highlight border to indicate focus */
+    border-left-color: #f97316; /* Orange 600 */
+}
+
+/* --- Keyframe Animations: Continuous & Triggered --- */
+
+/* Continuous: Pulsing Alert for high-risk areas */
+@keyframes pulse-alert {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.15); }
+}
+
+/* Class added by JavaScript to trigger continuous animation (Part 3) */
+.alert-pulse {
+    animation: pulse-alert 1.5s infinite ease-in-out;
+}
+
+/* Triggered: Slide-in/Fade-in for the Case Report Modal */
+@keyframes slide-in-fade {
+    0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Default state for the modal */
+.report-modal {
+    display: none; /* Hidden by default */
+    /* Add transition for quick removal/fade-out when JS removes 'active' */
+    transition: opacity 0.3s ease-out;
+    opacity: 0;
+}
+
+/* This class is added by JS to trigger the animation */
+.report-modal.active {
+    display: flex;
+    /* Apply the slide-in keyframe animation */
+    animation: slide-in-fade 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
